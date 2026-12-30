@@ -20,3 +20,9 @@ export const updateSnippet = (id, data) =>
   request(`${API}/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
 
 export const deleteSnippet = (id) => request(`${API}/${id}`, { method: 'DELETE' });
+
+export const toggleFavorite = (id) => request(`${API}/${id}/favorite`, { method: 'PATCH' });
+export const toggleMemorized = (id) => request(`${API}/${id}/memorized`, { method: 'PATCH' });
+export const recordCopy = (id) => request(`${API}/${id}/copy`, { method: 'PATCH' });
+export const importSnippets = (items) =>
+  request(`${API}/import`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(items) });
