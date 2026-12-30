@@ -193,7 +193,9 @@ export default function App() {
         )}
       </main>
 
-      
+      <footer className="footer">
+        CodeSnip &bull; Built by Harsh Tyagi (Roll No: 2500320100534, CSE-21) &bull; MERN Stack Project
+      </footer>
 
       {modalOpen && (
         <SnippetModal
