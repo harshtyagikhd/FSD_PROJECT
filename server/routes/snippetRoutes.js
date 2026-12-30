@@ -135,4 +135,15 @@ router.patch('/:id/copy', async (req, res) => {
   }
 });
 
+// DELETE snippet
+router.delete('/:id', async (req, res) => {
+  try {
+    const snippet = await Snippet.findByIdAndDelete(req.params.id);
+    if (!snippet) return res.status(404).json({ message: 'Snippet not found' });
+    res.json({ message: 'Snippet deleted' });
+  } catch (err) {
+    res.status(400).json({ message: 'Invalid snippet ID' });
+  }
+});
+
 export default router;
