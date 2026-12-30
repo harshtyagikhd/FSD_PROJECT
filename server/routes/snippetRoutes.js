@@ -107,4 +107,17 @@ router.patch('/:id/favorite', async (req, res) => {
   }
 });
 
+// PATCH toggle memorized (Exam Prep mode)
+router.patch('/:id/memorized', async (req, res) => {
+  try {
+    const snippet = await Snippet.findById(req.params.id);
+    if (!snippet) return res.status(404).json({ message: 'Snippet not found' });
+    snippet.memorized = !snippet.memorized;
+    await snippet.save();
+    res.json(snippet);
+  } catch (err) {
+    res.status(400).json({ message: 'Invalid snippet ID' });
+  }
+});
+
 export default router;
