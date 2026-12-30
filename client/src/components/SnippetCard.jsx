@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus, oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { Copy, Check, FileCode } from 'lucide-react';
+import { Copy, Check, FileCode, Download, Share2 } from 'lucide-react';
+import { downloadAsFile } from '../api.js';
 
 export default function SnippetCard({ snippet, theme, onCopy, onToast }) {
   const [copied, setCopied] = useState(false);
@@ -13,6 +14,11 @@ export default function SnippetCard({ snippet, theme, onCopy, onToast }) {
     setTimeout(() => setCopied(false), 1500);
     onCopy?.(snippet._id);
     onToast?.(asMarkdown ? 'Copied as Markdown!' : 'Code copied!');
+  };
+
+  const handleShare = async () => {
+    await navigator.clipboard.writeText(`${window.location.origin}/s/${snippet._id}`);
+    onToast?.('Share link copied!');
   };
 
   return (
@@ -43,6 +49,12 @@ export default function SnippetCard({ snippet, theme, onCopy, onToast }) {
           </button>
           <button className="icon-btn" onClick={() => handleCopy(true)} title="Copy as Markdown">
             <FileCode size={15} />
+          </button>
+          <button className="icon-btn" onClick={() => downloadAsFile(snippet, snippet.code)} title="Download file">
+            <Download size={15} />
+          </button>
+          <button className="icon-btn" onClick={handleShare} title="Copy share link">
+            <Share2 size={15} />
           </button>
         </div>
       </div>
