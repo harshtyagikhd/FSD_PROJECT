@@ -169,7 +169,14 @@ export default function App() {
         {loading ? (
           <p className="empty-state">Loading snippets...</p>
         ) : snippets.length === 0 ? (
-          <p className="empty-state">No matching snippets found. Click "+ New Snippet" to add one!</p>
+          <div className="empty-state">
+            <p>No matching snippets found. Click "+ New Snippet" to add one!</p>
+            {(search || lang !== 'All' || subject !== 'All' || favOnly) && (
+              <button className="btn btn-ghost" onClick={() => { setSearch(''); setLang('All'); setSubject('All'); setFavOnly(false); }}>
+                Reset Filters
+              </button>
+            )}
+          </div>
         ) : (
           <section className="grid">
             {snippets.map((snippet) => (
