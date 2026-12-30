@@ -154,3 +154,65 @@ body[data-theme='light'] .lang-badge { color: #4338ca; }
 .subject-badge { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
 .mem-badge { background: rgba(16, 185, 129, 0.2); color: var(--green); }
 
+/* Smart Variable Fill Box */
+.vars-box {
+  background: var(--surface-2);
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.vars-label {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 600; color: var(--accent); margin-bottom: 6px;
+}
+.vars-grid { display: flex; gap: 6px; flex-wrap: wrap; }
+.vars-grid input {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  width: 130px;
+}
+
+/* Practice Mode Blur */
+.code-wrap { position: relative; }
+.code-wrap.code-blurred > pre,
+.code-wrap.code-blurred > div { filter: blur(6px); user-select: none; }
+.reveal-btn {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 6px;
+  background: var(--accent); color: #fff; border: none;
+  padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;
+}
+
+.tag-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 12px; color: var(--muted); }
+
+.card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.copy-stat { font-size: 12px; color: var(--muted); }
+.card-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 8px; padding: 8px 14px; font-size: 13.5px;
+  font-weight: 600; cursor: pointer; border: 1px solid transparent; text-decoration: none;
+}
+.btn-sm { padding: 5px 10px; font-size: 12.5px; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { background: var(--surface-2); }
+.icon-only { padding: 8px; }
+.fav-pill-active { border-color: var(--gold); color: var(--gold); }
+
+.icon-btn {
+  background: transparent; border: none; color: var(--muted);
+  cursor: pointer; padding: 6px; border-radius: 6px; display: grid; place-items: center;
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--text); }
+.icon-btn.fav-active { color: var(--gold); }
+.icon-btn.mem-active { color: var(--green); }
+.icon-btn.danger:hover { color: var(--danger); }
+
