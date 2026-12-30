@@ -94,4 +94,17 @@ router.put('/:id', async (req, res) => {
   }
 });
 
+// PATCH toggle favorite
+router.patch('/:id/favorite', async (req, res) => {
+  try {
+    const snippet = await Snippet.findById(req.params.id);
+    if (!snippet) return res.status(404).json({ message: 'Snippet not found' });
+    snippet.isFavorite = !snippet.isFavorite;
+    await snippet.save();
+    res.json(snippet);
+  } catch (err) {
+    res.status(400).json({ message: 'Invalid snippet ID' });
+  }
+});
+
 export default router;
