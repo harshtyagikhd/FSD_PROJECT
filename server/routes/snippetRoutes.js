@@ -120,4 +120,19 @@ router.patch('/:id/memorized', async (req, res) => {
   }
 });
 
+// PATCH increment copy counter
+router.patch('/:id/copy', async (req, res) => {
+  try {
+    const snippet = await Snippet.findByIdAndUpdate(
+      req.params.id,
+      { $inc: { copies: 1 } },
+      { new: true }
+    );
+    if (!snippet) return res.status(404).json({ message: 'Snippet not found' });
+    res.json(snippet);
+  } catch (err) {
+    res.status(400).json({ message: 'Invalid snippet ID' });
+  }
+});
+
 export default router;
