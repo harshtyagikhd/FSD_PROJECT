@@ -3,6 +3,7 @@ import { Search, Star } from 'lucide-react';
 import Navbar from './components/Navbar.jsx';
 import StatsBar from './components/StatsBar.jsx';
 import SnippetCard from './components/SnippetCard.jsx';
+import SnippetModal from './components/SnippetModal.jsx';
 import SharedView from './pages/SharedView.jsx';
 import {
   getSnippets, createSnippet, updateSnippet,
@@ -77,14 +78,47 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  
+  const handleSave = async (data) => {
+    if (editing) {
+      await updateSnippet(editing._id, data);
+      showToast('Snippet updated!');
+    } else {
+      await createSnippet(data);
+      showToast('Snippet saved!');
+    }
+    setModalOpen(false);
+    setEditing(null);
+    loadData();
+  };
+
+  const handleExport = () => {
+    const blob = new Blob([JSON.stringify(allSnippets, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'codesnip-backup.json';
+    a.click();
+    showToast('Backup exported!');
+  };
+
+  const handleImport = async (file) => {
+    try {
+      const items = JSON.parse(await file.text());
+      const res = await importSnippets(items);
+      showToast(`Imported ${res.imported} snippets!`);
+      loadData();
+    } catch {
+      showToast('Invalid JSON backup file');
+    }
+  };
+
   return (
     <div className="app">
       <Navbar
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-        onNew={() => {}}
-        onExport={() => {}} onImport={() => {}}
+        onNew={() => { setEditing(null); setModalOpen(true); }}
+        onExport={handleExport}
+        onImport={handleImport}
       />
 
       <main className="container">
@@ -146,7 +180,7 @@ export default function App() {
                 onCopy={async (id) => { await recordCopy(id); loadData(); }}
                 onFavorite={async (id) => { await toggleFavorite(id); loadData(); }}
                 onMemorized={async (id) => { await toggleMemorized(id); loadData(); }}
-                onEdit={() => {}}
+                onEdit={(item) => { setEditing(item); setModalOpen(true); }}
                 onDelete={async (id) => {
                   await deleteSnippet(id);
                   showToast('Snippet deleted');
@@ -161,7 +195,13 @@ export default function App() {
 
       
 
-      
+      {modalOpen && (
+        <SnippetModal
+          initial={editing}
+          onClose={() => { setModalOpen(false); setEditing(null); }}
+          onSave={handleSave}
+        />
+      )}
 
       {toast && <div className="toast">{toast}</div>}
     </div>
