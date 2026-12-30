@@ -80,4 +80,18 @@ router.post('/import', async (req, res) => {
   }
 });
 
+// PUT update snippet
+router.put('/:id', async (req, res) => {
+  try {
+    const snippet = await Snippet.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
+    if (!snippet) return res.status(404).json({ message: 'Snippet not found' });
+    res.json(snippet);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
 export default router;
