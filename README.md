@@ -4,7 +4,7 @@
 - **Roll Number:** 2500320100534
 - **Class / Section:** CSE-21
 - **GitHub Repository:** https://github.com/harshtyagikhd/FSD_PROJECT
-- **Live Deployment URL:** _Add your deployed Vercel URL here after hosting_
+- **Live Deployment URL:** https://codesnip-fsd.vercel.app
 
 ## Overview
 **CodeSnip** is a fast, simple **MERN Stack** web application for saving, searching, customizing, practicing, and sharing the most commonly used code snippets (Express, MongoDB/Mongoose, React, C++ DSA, Python, SQL, CSS, and Git commands).
