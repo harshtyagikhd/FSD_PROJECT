@@ -1,7 +1,20 @@
+import { useState } from 'react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus, oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { Copy, Check, FileCode } from 'lucide-react';
 
-export default function SnippetCard({ snippet, theme }) {
+export default function SnippetCard({ snippet, theme, onCopy, onToast }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async (asMarkdown = false) => {
+    const text = asMarkdown ? `\`\`\`${snippet.language}\n${snippet.code}\n\`\`\`` : snippet.code;
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+    onCopy?.(snippet._id);
+    onToast?.(asMarkdown ? 'Copied as Markdown!' : 'Code copied!');
+  };
+
   return (
     <article className="snippet-card">
       <div className="card-top">
@@ -21,6 +34,18 @@ export default function SnippetCard({ snippet, theme }) {
       >
         {snippet.code}
       </SyntaxHighlighter>
+      <div className="card-footer">
+        <span className="copy-stat">{snippet.copies || 0} copies</span>
+        <div className="card-actions">
+          <button className="btn btn-sm btn-primary" onClick={() => handleCopy(false)}>
+            {copied ? <Check size={14} /> : <Copy size={14} />}
+            {copied ? 'Copied' : 'Copy'}
+          </button>
+          <button className="icon-btn" onClick={() => handleCopy(true)} title="Copy as Markdown">
+            <FileCode size={15} />
+          </button>
+        </div>
+      </div>
     </article>
   );
 }
