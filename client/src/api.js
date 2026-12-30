@@ -33,3 +33,15 @@ export const getPlaceholders = (code = '') => [...new Set([...code.matchAll(/\{\
 // Helper: replace {{PLACEHOLDER}} with user input values
 export const fillPlaceholders = (code = '', values = {}) =>
   code.replace(/\{\{([A-Z0-9_]+)\}\}/g, (match, key) => (values[key] ? values[key] : match));
+
+// Helper: download code as a real source file
+export function downloadAsFile(snippet, code) {
+  const extMap = { javascript: 'js', cpp: 'cpp', python: 'py', sql: 'sql', css: 'css', html: 'html', bash: 'sh' };
+  const safeName = snippet.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${safeName || 'snippet'}.${extMap[snippet.language] || 'txt'}`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
