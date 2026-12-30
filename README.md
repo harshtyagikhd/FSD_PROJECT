@@ -61,3 +61,30 @@ FSD_PROJECT/
 | `PATCH` | `/api/snippets/:id/memorized` | Toggle Exam Prep memorized status |
 | `PATCH` | `/api/snippets/:id/copy` | Increment copy counter |
 | `DELETE` | `/api/snippets/:id` | Delete a snippet |
+
+## How to Run Locally
+
+### 1. Start the Backend (`server/`)
+```bash
+cd server
+npm install
+# Copy .env.example to .env and set MONGODB_URI (local MongoDB or Atlas)
+npm run seed   # Loads 12 commonly used starter snippets
+npm start      # Runs at http://localhost:5000
+```
+
+### 2. Start the Frontend (`client/`)
+```bash
+cd client
+npm install
+npm run dev    # Runs at http://localhost:5173
+```
+
+## Deployment (Vercel + MongoDB Atlas)
+1. Create a free M0 cluster on MongoDB Atlas and allow Network Access (`0.0.0.0/0`).
+2. Import this repo on Vercel (uses `vercel.json` + `api/index.js` automatically).
+3. Add environment variable `MONGODB_URI` in Vercel Project Settings.
+4. Deploy and add your live URL above.
+
+## Screenshots
+_Attach screenshots of the CodeSnip dashboard, Smart Fill variables, Exam Prep blur mode, and `/s/:id` share page here._
