@@ -1,0 +1,22 @@
+# CodeSnip — Smart Reusable Code Snippet Vault
+
+- **Name:** Harsh Tyagi
+- **Roll Number:** 2500320100534
+- **Class / Section:** CSE-21
+- **GitHub Repository:** https://github.com/harshtyagikhd/FSD_PROJECT
+- **Live Deployment URL:** _Add your deployed Vercel URL here after hosting_
+
+## Overview
+**CodeSnip** is a fast, simple **MERN Stack** web application for saving, searching, customizing, practicing, and sharing the most commonly used code snippets (Express, MongoDB/Mongoose, React, C++ DSA, Python, SQL, CSS, and Git commands).
+
+## Key & Unique Features
+- **Full CRUD:** Create, edit, and delete snippets stored in MongoDB.
+- **Smart Fill Variables (`{{PLACEHOLDER}}`):** Automatically detects tokens like `{{PORT}}`, `{{MODEL}}`, or `{{DB_NAME}}` and renders live input boxes to customize code *before* copying or downloading.
+- **Exam Prep Practice Mode:** Blur/hide code lines on any snippet to test yourself, click **Reveal Code**, and mark it **Memorized**.
+- **Syntax Highlighting & Dark/Light Mode:** Clean VS Code-style colored code blocks.
+- **1-Click Copy + Copy as Markdown + Download File:** Updates MongoDB copy count, wraps code in Markdown fences, or downloads as `.js` / `.cpp` / `.py` / `.sql` / `.css` / `.sh`.
+- **Shareable Read-Only Link (`/s/:id`):** Standalone distraction-free snippet page.
+- **Search, Language Pills, Subject Folders & Sort:** Filter by folder, favorites (`★`), or sort by `Most Copied` / `Newest`.
+- **Keyboard Shortcuts:** `/` or `Ctrl+K` focuses search, `Esc` closes the modal.
+- **Export / Import JSON Backup:** One-click backup and restore.
+- **12 Pre-Seeded Everyday Snippets:** Run `npm run seed` to load Express, Mongoose, REST CRUD, React, JWT, C++ DSA, Flask, SQL, CSS, and Git snippets.
