@@ -66,4 +66,18 @@ router.post('/', async (req, res) => {
   }
 });
 
+// POST bulk import JSON backup
+router.post('/import', async (req, res) => {
+  try {
+    const items = Array.isArray(req.body) ? req.body : [];
+    const cleaned = items.map(({ title, language, subject, tags, description, code, isFavorite }) => ({
+      title, language, subject, tags, description, code, isFavorite,
+    }));
+    const saved = await Snippet.insertMany(cleaned);
+    res.status(201).json({ imported: saved.length });
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
 export default router;
