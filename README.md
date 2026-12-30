@@ -20,3 +20,44 @@
 - **Keyboard Shortcuts:** `/` or `Ctrl+K` focuses search, `Esc` closes the modal.
 - **Export / Import JSON Backup:** One-click backup and restore.
 - **12 Pre-Seeded Everyday Snippets:** Run `npm run seed` to load Express, Mongoose, REST CRUD, React, JWT, C++ DSA, Flask, SQL, CSS, and Git snippets.
+
+## Tech Stack
+- **Frontend:** React (Vite), CSS, `react-syntax-highlighter`, `lucide-react`
+- **Backend:** Node.js, Express.js, `cors`, `dotenv`
+- **Database:** MongoDB + Mongoose
+
+## Folder Structure
+```text
+FSD_PROJECT/
+├── api/index.js             # Vercel serverless API entry
+├── client/                  # React + Vite frontend
+│   ├── src/
+│   │   ├── components/      # Navbar, StatsBar, SnippetCard, SnippetModal
+│   │   ├── pages/           # SharedView (/s/:id)
+│   │   ├── api.js
+│   │   ├── App.jsx
+│   │   └── App.css
+│   └── package.json
+├── server/                  # Express + MongoDB backend
+│   ├── models/Snippet.js
+│   ├── routes/snippetRoutes.js
+│   ├── seed.js              # 12 starter snippets
+│   ├── server.js
+│   └── package.json
+├── vercel.json
+└── README.md
+```
+
+## REST API Endpoints
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/snippets` | List/filter snippets (`?search=`, `?lang=`, `?subject=`, `?favorite=true`, `?sort=`) |
+| `GET` | `/api/snippets/stats` | Get total, favorite, memorized, copy, and language counts |
+| `GET` | `/api/snippets/:id` | Get one snippet (for Edit & `/s/:id` share page) |
+| `POST` | `/api/snippets` | Create a new snippet |
+| `POST` | `/api/snippets/import` | Bulk import JSON backup |
+| `PUT` | `/api/snippets/:id` | Update a snippet |
+| `PATCH` | `/api/snippets/:id/favorite` | Toggle favorite/pin |
+| `PATCH` | `/api/snippets/:id/memorized` | Toggle Exam Prep memorized status |
+| `PATCH` | `/api/snippets/:id/copy` | Increment copy counter |
+| `DELETE` | `/api/snippets/:id` | Delete a snippet |
