@@ -47,7 +47,13 @@ export default function SnippetCard({
           {snippet.description && <p className="card-desc">{snippet.description}</p>}
         </div>
 
-        
+        <button
+          className={`icon-btn ${snippet.isFavorite ? 'fav-active' : ''}`}
+          onClick={() => onFavorite(snippet._id)}
+          title="Favorite / Pin"
+        >
+          <Star size={17} fill={snippet.isFavorite ? 'currentColor' : 'none'} />
+        </button>
       </div>
 
       {/* UNIQUE FEATURE 1: Live {{VARIABLE}} Smart Customizer */}
@@ -121,8 +127,12 @@ export default function SnippetCard({
           >
             <CheckCircle2 size={15} />
           </button>
-          
-          
+          <button className="icon-btn" onClick={() => onEdit(snippet)} title="Edit">
+            <Pencil size={15} />
+          </button>
+          <button className="icon-btn danger" onClick={() => onDelete(snippet._id)} title="Delete">
+            <Trash2 size={15} />
+          </button>
         </div>
       </div>
     </article>
