@@ -56,4 +56,14 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+// POST create a new snippet
+router.post('/', async (req, res) => {
+  try {
+    const snippet = await Snippet.create(req.body);
+    res.status(201).json(snippet);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
 export default router;
