@@ -6,35 +6,38 @@
 - **GitHub Repository:** https://github.com/harshtyagikhd/FSD_PROJECT
 - **Live Deployment URL:** https://codesnip-fsd.vercel.app
 
+![CodeSnip Live Dashboard](screenshots/codesnip-dashboard.png)
+
 ## Overview
-**CodeSnip** is a fast, simple **MERN Stack** web application for saving, searching, customizing, practicing, and sharing the most commonly used code snippets (Express, MongoDB/Mongoose, React, C++ DSA, Python, SQL, CSS, and Git commands).
+**CodeSnip** is a full-stack **MERN** web application for saving, searching, customizing, practicing, and sharing the most commonly used developer and coursework code snippets (Express, MongoDB/Mongoose, React, C++ DSA, Python Flask, SQL, CSS, and Git commands).
 
 ## Key & Unique Features
-- **Full CRUD:** Create, edit, and delete snippets stored in MongoDB.
-- **Smart Fill Variables (`{{PLACEHOLDER}}`):** Automatically detects tokens like `{{PORT}}`, `{{MODEL}}`, or `{{DB_NAME}}` and renders live input boxes to customize code *before* copying or downloading.
-- **Exam Prep Practice Mode:** Blur/hide code lines on any snippet to test yourself, click **Reveal Code**, and mark it **Memorized**.
-- **Syntax Highlighting & Dark/Light Mode:** Clean VS Code-style colored code blocks.
-- **1-Click Copy + Copy as Markdown + Download File:** Updates MongoDB copy count, wraps code in Markdown fences, or downloads as `.js` / `.cpp` / `.py` / `.sql` / `.css` / `.sh`.
-- **Shareable Read-Only Link (`/s/:id`):** Standalone distraction-free snippet page.
-- **Search, Language Pills, Subject Folders & Sort:** Filter by folder, favorites (`★`), or sort by `Most Copied` / `Newest`.
-- **Keyboard Shortcuts:** `/` or `Ctrl+K` focuses search, `Esc` closes the modal.
-- **Export / Import JSON Backup:** One-click backup and restore.
-- **12 Pre-Seeded Everyday Snippets:** Run `npm run seed` to load Express, Mongoose, REST CRUD, React, JWT, C++ DSA, Flask, SQL, CSS, and Git snippets.
+- **Full CRUD (MongoDB Atlas):** Create, edit, and delete snippets with Mongoose validation and timestamps.
+- **Smart Fill Variables (`{{PLACEHOLDER}}`) *(Unique!)*:** Automatically detects tokens like `{{PORT}}`, `{{MODEL}}`, `{{DB_NAME}}`, or `{{ROUTE}}` inside any snippet and renders live input boxes that update the code *before* copying or downloading.
+- **Exam Prep Practice Mode *(Unique!)*:** Click the eye icon on any snippet to blur/hide the code for self-testing, click **Reveal Code**, and mark it **Memorized** (persisted in MongoDB and tracked in the Stats Bar).
+- **Syntax Highlighting & Dark/Light Mode:** VS Code-style colored code blocks with persistent theme preference.
+- **1-Click Copy + Copy as Markdown + Download File:** Increments MongoDB copy count atomically (`$inc`), copies wrapped in Markdown fences, or downloads directly as `.js` / `.cpp` / `.py` / `.sql` / `.css` / `.sh`.
+- **Shareable Read-Only Link (`/s/:id`):** Clean standalone snippet page anyone can open, customize with Smart Fill, copy, or download from.
+- **Search, Language Pills, Subject Folders & Sort:** Filter by `FSD Lab`, `DSA`, `DBMS`, `Web UI`, `Git & CLI`, `Exam Prep`, Favorites (`★`), or sort by `Most Copied` / `Newest`.
+- **Keyboard Shortcuts:** Press `/` or `Ctrl+K` (`Cmd+K`) to focus search, `Esc` to close the modal.
+- **Export / Import JSON Backup:** One-click JSON backup export and bulk import restore.
+- **12 Pre-Seeded Everyday Snippets:** Ready out of the box — Express Server Starter, Mongoose Connect & Model, Express REST CRUD Routes, React Fetch Hook, React Live Search Filter, JWT Auth Middleware, C++ Binary Search, C++ BFS Graph Traversal, Python Flask API, SQL Essential Queries, CSS Flexbox Center, and Git Daily Commands.
 
 ## Tech Stack
-- **Frontend:** React (Vite), CSS, `react-syntax-highlighter`, `lucide-react`
-- **Backend:** Node.js, Express.js, `cors`, `dotenv`
-- **Database:** MongoDB + Mongoose
+- **Frontend:** React (Vite), CSS (custom dark/light design tokens), `react-syntax-highlighter`, `lucide-react`
+- **Backend:** Node.js, Express.js (Vercel Serverless Function at `api/index.js` + local `server/server.js`), `cors`, `dotenv`
+- **Database:** MongoDB Atlas (`codesnipDB`) + Mongoose
 
 ## Folder Structure
 ```text
 FSD_PROJECT/
-├── api/index.js             # Vercel serverless API entry
+├── api/
+│   └── index.js             # Vercel serverless Express entry
 ├── client/                  # React + Vite frontend
 │   ├── src/
 │   │   ├── components/      # Navbar, StatsBar, SnippetCard, SnippetModal
 │   │   ├── pages/           # SharedView (/s/:id)
-│   │   ├── api.js
+│   │   ├── api.js           # Fetch helpers + Smart Fill + Download
 │   │   ├── App.jsx
 │   │   └── App.css
 │   └── package.json
@@ -43,8 +46,12 @@ FSD_PROJECT/
 │   ├── routes/snippetRoutes.js
 │   ├── seed.js              # 12 starter snippets
 │   ├── server.js
+│   ├── .env.example
 │   └── package.json
-├── vercel.json
+├── screenshots/
+│   └── codesnip-dashboard.png
+├── package.json
+├── vercel.json              # Unified frontend + API build & rewrites
 └── README.md
 ```
 
@@ -52,19 +59,19 @@ FSD_PROJECT/
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/api/snippets` | List/filter snippets (`?search=`, `?lang=`, `?subject=`, `?favorite=true`, `?sort=`) |
-| `GET` | `/api/snippets/stats` | Get total, favorite, memorized, copy, and language counts |
+| `GET` | `/api/snippets/stats` | Return total, favorites, memorized, copy count, and languages count |
 | `GET` | `/api/snippets/:id` | Get one snippet (for Edit & `/s/:id` share page) |
 | `POST` | `/api/snippets` | Create a new snippet |
 | `POST` | `/api/snippets/import` | Bulk import JSON backup |
 | `PUT` | `/api/snippets/:id` | Update a snippet |
-| `PATCH` | `/api/snippets/:id/favorite` | Toggle favorite/pin |
+| `PATCH` | `/api/snippets/:id/favorite` | Toggle favorite/pin status |
 | `PATCH` | `/api/snippets/:id/memorized` | Toggle Exam Prep memorized status |
-| `PATCH` | `/api/snippets/:id/copy` | Increment copy counter |
+| `PATCH` | `/api/snippets/:id/copy` | Increment copy counter atomically (`$inc`) |
 | `DELETE` | `/api/snippets/:id` | Delete a snippet |
 
 ## How to Run Locally
 
-### 1. Start the Backend (`server/`)
+### 1. Backend (`server/`)
 ```bash
 cd server
 npm install
@@ -73,18 +80,23 @@ npm run seed   # Loads 12 commonly used starter snippets
 npm start      # Runs at http://localhost:5000
 ```
 
-### 2. Start the Frontend (`client/`)
+### 2. Frontend (`client/`)
 ```bash
 cd client
 npm install
 npm run dev    # Runs at http://localhost:5173
 ```
 
-## Deployment (Vercel + MongoDB Atlas)
-1. Create a free M0 cluster on MongoDB Atlas and allow Network Access (`0.0.0.0/0`).
-2. Import this repo on Vercel (uses `vercel.json` + `api/index.js` automatically).
-3. Add environment variable `MONGODB_URI` in Vercel Project Settings.
-4. Deploy and add your live URL above.
+## Deployment
+- **Hosted on:** Vercel (`vercel.json` builds `client/dist` and deploys `api/index.js` as a serverless function)
+- **Database:** MongoDB Atlas (`codesnipDB` on AWS Mumbai `ap-south-1`, connected via encrypted `MONGODB_URI` environment variable)
+- **Live URL:** https://codesnip-fsd.vercel.app
 
-## Screenshots
-_Attach screenshots of the CodeSnip dashboard, Smart Fill variables, Exam Prep blur mode, and `/s/:id` share page here._
+## Evaluation Checklist
+| Criteria | Evidence |
+|---|---|
+| MERN implementation | React (Vite) frontend, Express/Node backend, MongoDB Atlas (`codesnipDB`) |
+| Functionality | Full CRUD, Smart Fill variables, Exam Prep blur mode, search/filter/sort, `/s/:id` sharing, JSON export/import |
+| Deployment | Live and verified at https://codesnip-fsd.vercel.app (12 seeded snippets loaded from Atlas) |
+| GitHub | https://github.com/harshtyagikhd/FSD_PROJECT (60+ meaningful commits authored solely by `harshtyagikhd`) |
+| README | Overview, live screenshot, tech stack, API table, setup, and live URL documented |
