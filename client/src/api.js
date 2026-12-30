@@ -26,3 +26,10 @@ export const toggleMemorized = (id) => request(`${API}/${id}/memorized`, { metho
 export const recordCopy = (id) => request(`${API}/${id}/copy`, { method: 'PATCH' });
 export const importSnippets = (items) =>
   request(`${API}/import`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(items) });
+
+// Helper: detect unique {{PLACEHOLDER}} tokens in code
+export const getPlaceholders = (code = '') => [...new Set([...code.matchAll(/\{\{([A-Z0-9_]+)\}\}/g)].map((m) => m[1]))];
+
+// Helper: replace {{PLACEHOLDER}} with user input values
+export const fillPlaceholders = (code = '', values = {}) =>
+  code.replace(/\{\{([A-Z0-9_]+)\}\}/g, (match, key) => (values[key] ? values[key] : match));
