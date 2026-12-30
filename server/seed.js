@@ -126,6 +126,153 @@ return (
   </>
 );`,
   },
+  {
+    title: 'JWT Auth Middleware (Express)',
+    language: 'javascript',
+    subject: 'FSD Lab',
+    tags: ['auth', 'jwt', 'security', 'middleware'],
+    description: 'Protect private routes by verifying a Bearer JWT token.',
+    isFavorite: false,
+    copies: 6,
+    code: `import jwt from 'jsonwebtoken';
+
+export function protect(req, res, next) {
+  const header = req.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7) : null;
+
+  if (!token) return res.status(401).json({ message: 'No token provided' });
+
+  try {
+    req.user = jwt.verify(token, process.env.{{JWT_SECRET_VAR}});
+    next();
+  } catch {
+    res.status(401).json({ message: 'Invalid token' });
+  }
+}`,
+  },
+  {
+    title: 'C++ Binary Search',
+    language: 'cpp',
+    subject: 'DSA',
+    tags: ['dsa', 'binary-search', 'cpp', 'interview'],
+    description: 'Classic O(log n) binary search on a sorted vector.',
+    isFavorite: true,
+    copies: 12,
+    code: `#include <vector>
+using namespace std;
+
+int binarySearch(const vector<int>& arr, int target) {
+    int left = 0, right = (int)arr.size() - 1;
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        if (arr[mid] == target) return mid;
+        if (arr[mid] < target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}`,
+  },
+  {
+    title: 'C++ BFS Graph Traversal',
+    language: 'cpp',
+    subject: 'DSA',
+    tags: ['dsa', 'bfs', 'graph', 'queue'],
+    description: 'Breadth-First Search using an adjacency list and queue.',
+    isFavorite: false,
+    copies: 5,
+    code: `#include <vector>
+#include <queue>
+using namespace std;
+
+void bfs(int start, const vector<vector<int>>& adj, vector<bool>& vis) {
+    queue<int> q;
+    vis[start] = true;
+    q.push(start);
+
+    while (!q.empty()) {
+        int node = q.front();
+        q.pop();
+        for (int next : adj[node]) {
+            if (!vis[next]) {
+                vis[next] = true;
+                q.push(next);
+            }
+        }
+    }
+}`,
+  },
+  {
+    title: 'Python Flask Quick API',
+    language: 'python',
+    subject: 'FSD Lab',
+    tags: ['python', 'flask', 'api', 'backend'],
+    description: 'Minimal JSON API endpoint using Flask.',
+    isFavorite: false,
+    copies: 4,
+    code: `from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route('/api/{{ENDPOINT}}')
+def hello():
+    return jsonify({"message": "Hello from {{APP_NAME}}!"})
+
+if __name__ == '__main__':
+    app.run(port={{PORT}}, debug=True)`,
+  },
+  {
+    title: 'SQL Essential Queries',
+    language: 'sql',
+    subject: 'DBMS',
+    tags: ['sql', 'dbms', 'queries', 'joins'],
+    description: 'Quick SELECT, JOIN, GROUP BY, and ORDER BY exam cheat sheet.',
+    isFavorite: false,
+    copies: 8,
+    code: `-- Filter & sort
+SELECT name, marks FROM {{TABLE}} WHERE marks >= 75 ORDER BY marks DESC;
+
+-- Count per group
+SELECT dept, COUNT(*) AS total FROM {{TABLE}} GROUP BY dept HAVING COUNT(*) > 5;
+
+-- Inner join
+SELECT s.name, c.title
+FROM students s
+INNER JOIN courses c ON s.course_id = c.id;`,
+  },
+  {
+    title: 'CSS Center Anything (Flexbox)',
+    language: 'css',
+    subject: 'Web UI',
+    tags: ['css', 'flexbox', 'center', 'layout'],
+    description: 'Clean 4-line Flexbox snippet to center a card or modal.',
+    isFavorite: false,
+    copies: 10,
+    code: `.{{CLASS_NAME}} {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}`,
+  },
+  {
+    title: 'Git Daily Commands Cheat Sheet',
+    language: 'bash',
+    subject: 'Git & CLI',
+    tags: ['git', 'github', 'cli', 'commands'],
+    description: 'Most-used daily Git commands for staging, branching, and syncing.',
+    isFavorite: false,
+    copies: 15,
+    code: `git status
+git add .
+git commit -m "{{MESSAGE}}"
+git push origin {{BRANCH}}
+
+# Create & switch to new branch
+git checkout -b {{NEW_BRANCH}}
+
+# Undo last commit (keep changes)
+git reset --soft HEAD~1`,
+  },
 ];
 
 async function seed() {
