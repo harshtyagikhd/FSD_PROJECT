@@ -12,3 +12,11 @@ export const getSnippets = (params = {}) => {
 };
 
 export const getSnippetById = (id) => request(`${API}/${id}`);
+
+export const createSnippet = (data) =>
+  request(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+
+export const updateSnippet = (id, data) =>
+  request(`${API}/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+
+export const deleteSnippet = (id) => request(`${API}/${id}`, { method: 'DELETE' });
