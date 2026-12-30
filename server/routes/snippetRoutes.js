@@ -70,6 +70,7 @@ router.post('/', async (req, res) => {
 router.post('/import', async (req, res) => {
   try {
     const items = Array.isArray(req.body) ? req.body : [];
+    if (items.length === 0) return res.status(400).json({ message: 'No snippets provided for import' });
     const cleaned = items.map(({ title, language, subject, tags, description, code, isFavorite }) => ({
       title, language, subject, tags, description, code, isFavorite,
     }));
