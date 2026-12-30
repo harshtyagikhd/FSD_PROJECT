@@ -67,7 +67,7 @@ export default function App() {
   // Keyboard shortcuts: '/' focuses search, 'Esc' closes modal
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+      if (((e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'))) {
         e.preventDefault();
         searchRef.current?.focus();
       } else if (e.key === 'Escape') {
