@@ -28,4 +28,21 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET vault summary statistics
+router.get('/stats', async (req, res) => {
+  try {
+    const all = await Snippet.find({}, 'language isFavorite memorized copies');
+    const languages = new Set(all.map((s) => s.language)).size;
+    res.json({
+      total: all.length,
+      favorites: all.filter((s) => s.isFavorite).length,
+      memorized: all.filter((s) => s.memorized).length,
+      totalCopies: all.reduce((sum, s) => sum + (s.copies || 0), 0),
+      languages,
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 export default router;
